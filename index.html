@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101118">
+  <meta name="description" content="Explore Maneet Patadia’s room. Discover my independent web projects, studies in humanities and finance, plans for international trade and years playing Free Fire.">
+  <link rel="icon" href="./mark.svg">
+  <title>Maneet’s World — Maneet Patadia</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#home" aria-label="Maneet’s World home"><img src="./mark.svg" width="36" height="36" alt="">Maneet’s World</a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#gaming">Gaming</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="controls">
+        <button class="round" id="sound" type="button" aria-label="Sound effects" title="Sound effects" aria-pressed="false"><i data-lucide="volume-x"></i></button>
+        <button id="theme" role="switch" aria-label="Night mode" aria-checked="true" title="Switch day and night"><i data-lucide="sun"></i><i data-lucide="moon"></i></button>
+        <button class="round" type="button" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu" id="menu"><i data-lucide="menu"></i></button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="hello">Hey, I’m <span aria-hidden="true">👋</span></div>
+        <h1>Maneet <br><span>Patadia<b>.</b>
+          <svg viewBox="0 0 310 26" aria-hidden="true"><path d="M4 19 Q120 -6 303 10 Q196 4 123 22"/></svg>
+        </span></h1>
+        <p>Curious by nature. <br>Ambitious by choice.</p>
+        <a class="cta" href="#about">More about me <i data-lucide="arrow-up-right"></i></a>
+      </div>
+      <section class="scene" aria-label="Explore my room">
+        <div class="room">
+          <div id="layers"></div>
+          <div class="frame"><img src="./images/maneet-320.webp" alt=""></div>
+          <div class="glow"></div>
+          <div id="spots"></div>
+          <a href="#puzzle" class="hidden-cube" aria-label="Hidden maths puzzle" title="A tiny maths puzzle"></a>
+        </div>
+        <div class="hint"><span><span class="tap">Tap</span><span class="click">Click</span> the dots to explore</span>
+          <svg viewBox="0 0 90 58" aria-hidden="true"><path d="M3 45C36 55 68 47 69 9M56 23Q69 11 69 6Q73 18 83 24"/></svg>
+        </div>
+      </section>
+      <div class="shortcuts">
+        <a href="#projects"><i data-lucide="folder"></i>Projects</a>
+        <a href="#education"><i data-lucide="graduation-cap"></i>Education</a>
+        <a href="#gaming"><i data-lucide="gamepad-2"></i>Gaming</a>
+      </div>
+    </main>
+    <footer>
+      <div class="location"><i data-lucide="map-pin"></i>Rajkot, India <span></span> <time id="time"></time></div>
+      <div class="socials"></div>
+    </footer>
+  </div>
+  <dialog id="panel" aria-labelledby="title">
+    <div class="topline">
+      <a id="back" href="#home"><i data-lucide="arrow-left"></i><span>Back to room</span></a>
+      <button class="round" id="close" aria-label="Close and return to room"><i data-lucide="x"></i></button>
+    </div>
+    <article></article>
+  </dialog>
+  <dialog id="viewer" aria-label="Expanded photo">
+    <button class="round" aria-label="Close photo"><i data-lucide="x"></i></button>
+    <button id="zoom" aria-label="Zoom to full size" aria-pressed="false"><img alt=""></button>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
