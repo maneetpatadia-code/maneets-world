@@ -1,0 +1,32 @@
+#signature {
+  position:fixed; inset:0; margin:0; width:100%; height:100%; max-width:none; max-height:none;
+  border:0; border-radius:0; box-shadow:none; background:transparent; overflow:hidden;
+  animation:none;
+}
+#signature::backdrop { background:transparent; backdrop-filter:none; animation:none }
+#signature::before {
+  content:""; position:absolute; inset:0;
+  background:#000;
+  transition:opacity .52s ease-in-out;
+}
+#signature canvas {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(118vw,1100px,146svh); aspect-ratio:3/2; pointer-events:none;
+}
+#signature button {
+  position:absolute; display:flex; align-items:center; gap:9px;
+  padding:0 14px; min-height:44px; font-size:14px; color:#c9bfae;
+  border-radius:30px; transition:opacity .18s, color .18s;
+}
+#signature button:hover { color:#fff2d9 }
+#signature button:focus-visible { outline:1px solid #dfc18c99; outline-offset:0 }
+#signature button svg { width:17px; height:17px }
+#skip-intro { top:max(16px,env(safe-area-inset-top)); right:4vw }
+#intro-sound { bottom:max(5svh,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); white-space:nowrap; border:1px solid #dfc18c38 }
+#signature #intro-sound[hidden], .still #replay-intro { display:none }
+#signature.leaving::before, #signature.leaving button { opacity:0 }
+#signature.leaving button { pointer-events:none }
+#replay-intro { width:100%; min-height:48px; padding:0; border-bottom:1px solid var(--line) }
+#replay-intro:hover { color:var(--accent) }
+.loading-home .shell { visibility:hidden }
+.loading-home .shell *, #signature[open]:not(.leaving) ~ .shell * { animation-play-state:paused }

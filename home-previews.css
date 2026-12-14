@@ -1,0 +1,207 @@
+/* Experimental homes only. Dialogs and the signature keep their own palette. */
+.concept {
+  --edge:clamp(28px,5.7vw,120px); --ink:#fbfaf9; --accent:#ff5737;
+  --base:#0c0c0c; color:var(--ink); padding:0; height:100dvh; min-height:0;
+}
+.concept header {
+  position:absolute; inset:0 var(--edge) auto; z-index:6;
+  height:clamp(70px,12svh,116px); gap:clamp(16px,2vw,34px);
+}
+.concept .brand { margin-right:auto; width:clamp(77px,7.7vw,125px); height:58px }
+.concept .brand img { width:141%; max-width:none; margin:-5% 0 0 -23%; filter:brightness(1.25) grayscale(1); pointer-events:none }
+.concept .music { margin:0; min-width:0; border:0; padding:0 4px; color:#fff; font-size:15px }
+.concept .music svg { color:currentColor }
+.concept .music[aria-pressed=true],.concept .music:hover { color:var(--accent); background:none }
+.concept #menu { font-size:17px; gap:12px }
+.concept #menu span::before,.concept #menu span::after { width:26px }
+.hello,.deck-foot a { display:flex; align-items:center; gap:6px; font-size:15px; letter-spacing:-.025em; min-height:44px }
+.hello svg,.deck-foot svg { width:16px }
+.hello:hover,.deck-foot a:hover,.open-print:hover { color:var(--accent) }
+.concept #nav { top:87%; background:#111114fa; max-height:76svh }
+.concept #nav a:first-child { color:var(--accent) }
+.concept main { display:block; position:relative; min-height:0 }
+.concept h1 { font-size:min(12vw,24vh); margin:0 0 0 -.055em; font-weight:560; letter-spacing:-.083em }
+.concept h1 a { padding:0 0 0 .04em; color:var(--accent) }
+.concept h1 a:hover { color:white }
+.slate,.film-controls,.deck-foot { font-size:11px; font-weight:550; letter-spacing:.15em; text-transform:uppercase }
+.slate { display:flex; align-items:center; gap:10px }
+.slate:before { content:""; width:7px; height:7px; background:var(--accent); border-radius:50% }
+
+/* B: natural vertical scrolling with a separate layer for the landscape. */
+.scenes {
+  position:absolute; inset:0; overflow:auto; overscroll-behavior-y:contain;
+  scroll-snap-type:y mandatory; scrollbar-width:none;
+}
+.scenes::-webkit-scrollbar { display:none }
+.scene {
+  position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center;
+  height:100%; min-height:490px; padding:78px var(--edge) 82px; scroll-snap-align:start;
+}
+.landscape {
+  position:absolute; width:100%; height:100%; object-fit:cover; inset:0; z-index:-2;
+  object-position:70% center; transform:translateY(var(--depth)); opacity:var(--fade);
+}
+.scene::before {
+  content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to bottom,#0009,transparent 23%,transparent 70%,#000b),
+    linear-gradient(to right,#04040475,transparent 68%);
+}
+.scene-moon .landscape { animation:landscape-in 1.6s ease-out both }
+@keyframes landscape-in { from {opacity:.18} }
+.scenes .narrative { opacity:var(--fade); max-width:100% }
+.narrative .slate { margin-bottom:13px }
+.narrative h2 { font-size:min(9.5vw,20vh); font-weight:550; letter-spacing:-.08em; margin:0 0 0 -.055em; line-height:1.1 }
+.narrative h2 span { color:var(--accent) }
+.narrative p {
+  font-size:clamp(18px,1.55vw,29px); letter-spacing:-.028em; margin:20px 0 0;
+  color:#e0e0e0; max-width:min(35ch,42vw); line-height:1.45; text-wrap:pretty;
+}
+.scene-moon p { max-width:29ch; text-wrap:balance }
+.scene-links { display:flex; flex-wrap:wrap; align-items:center; gap:16px 26px; margin-top:34px }
+.scene-links a { display:flex; align-items:center; min-height:46px; gap:10px; font-size:16px; letter-spacing:-.02em; font-weight:550 }
+.scene-links img { width:42px; height:42px; object-fit:cover; object-position:75% 50%; border-radius:50%; filter:grayscale(1) }
+.scene-links a:hover { color:var(--accent) }
+.scene-links a:hover img { filter:none }
+.scene-links svg { width:19px; transition:transform .25s }
+.scene-links a:hover svg { transform:translate(3px,-3px) }
+.scene:not(.scene-moon) .scene-links a:first-child {
+  padding:0 21px; color:#141414; background:var(--ink); border-radius:40px;
+}
+.scene:not(.scene-moon) .scene-links a:first-child:hover { background:var(--accent) }
+.film-controls {
+  display:flex; position:absolute; inset:auto var(--edge) 4.5svh; align-items:center; justify-content:space-between;
+  gap:10px; pointer-events:none; text-shadow:0 1px 12px #000;
+}
+.film-controls button { pointer-events:auto; display:flex; align-items:center; gap:9px; min-height:44px;
+  text-transform:inherit; letter-spacing:inherit; text-shadow:inherit }
+.advance svg { width:22px; transform:rotate(90deg); color:var(--accent) }
+.advance.to-top svg { transform:rotate(-90deg) }
+.film-controls nav { display:flex; gap:clamp(18px,3vw,52px) }
+.film-controls nav button { position:relative; color:#fff9; transition:color .25s }
+.film-controls nav button::after {
+  content:""; position:absolute; bottom:0; left:0; width:100%; height:1px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .45s;
+}
+.film-controls button[aria-current=step],.film-controls button:hover { color:white }
+.film-controls button[aria-current=step]::after { transform:scaleX(1) }
+.film-controls button b { font-size:10px; font-weight:500 }
+.film-controls button[aria-current=step] b { color:var(--accent) }
+.still .landscape,.still .narrative { transform:none; opacity:1 }
+
+/* C: a movable set of five prints. */
+.collection {
+  --accent:#c5aeff; --card:min(25vw,34svh,395px);
+  background:radial-gradient(ellipse at 50% 56%, #3c344d 0%, #19171f 44%, #0a090d 76%);
+}
+.collection main {
+  /* Keep the cards' changing stacking order below the header and its menu. */
+  isolation:isolate;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  padding:clamp(68px,11svh,106px) 0 clamp(68px,10svh,100px);
+}
+.deck-heading { display:flex; flex-direction:column; align-items:center; position:relative; z-index:1 }
+.collection h1 { font-size:min(15vw,20svh); line-height:.99; font-weight:600; letter-spacing:-.086em }
+.deck-heading p { margin:1svh 0 0; font-size:clamp(16px,1.36vw,25px); letter-spacing:-.025em; color:#d0cad9 }
+.fan {
+  width:100%; height:calc(var(--card)*1.24); flex-shrink:0; position:relative;
+  touch-action:pinch-zoom; user-select:none; cursor:grab;
+  margin:4svh 0 4.5svh; animation:fan-enter .8s cubic-bezier(.18,.8,.25,1) .14s backwards;
+}
+@keyframes fan-enter { from { transform:translateY(36px);opacity:0 } }
+.print {
+  position:absolute; width:var(--card); height:100%; top:0; left:50%; border-radius:7%;
+  overflow:hidden; box-shadow:0 12px 36px #0005,0 2px 5px #0003; background:#18161c;
+  transform:translateX(calc(-50% + var(--slot)*76%)) translateY(calc(var(--distance)*5%)) rotate(calc(var(--slot)*10deg)) scale(calc(1 - var(--distance)*.077));
+  transition:transform .62s cubic-bezier(.2,.82,.22,1.04),filter .4s;
+  touch-action:pinch-zoom;
+}
+.print:not([aria-current=true]) { filter:brightness(.69) saturate(.72) }
+.print::before { content:''; position:absolute; inset:0; border:1px solid #ffffff38; border-radius:inherit; z-index:1 }
+.print img { width:100%; height:100%; object-fit:cover; pointer-events:none; transition:transform .65s }
+.print-about img { filter:grayscale(1); transform:scale(1.18); transform-origin:50% 28% }
+.print span {
+  position:absolute; left:9%; bottom:6%; color:white; font-size:12px; letter-spacing:.15em;
+  font-weight:600; text-shadow:0 1px 4px black;
+}
+.print::after {
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(to top,#0006,transparent 26%),linear-gradient(130deg,#ffffff22,transparent 40%);
+}
+@media(hover:hover) {
+  .print:hover { filter:none }
+  .print-about:hover img { filter:none }
+}
+.dragging .print { transition:none; cursor:grabbing }
+.chooser { display:flex; align-items:center; gap:26px; z-index:1 }
+.chooser .round { width:48px; height:48px; background:#ffffff06 }
+.open-print { display:flex; align-items:center; justify-content:center; font-size:clamp(20px,1.8vw,36px); letter-spacing:-.055em; gap:9px; min-height:46px }
+.open-print svg { color:var(--accent); width:1em; height:1em }
+.deck-foot {
+  display:flex; align-items:center; justify-content:space-between; position:absolute;
+  inset:auto var(--edge) 3.6svh; color:#c6bfcf; min-height:44px;
+}
+.collection .hello {display:none}
+.deck-foot a { text-transform:none; color:var(--ink) }
+.swipe-hint { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:10px; color:#bcb5c5 }
+@media(max-width:850px),(max-aspect-ratio:4/5) {
+  .concept { --edge:6vw }
+  .concept header { height:clamp(70px,10svh,104px); gap:16px }
+  .concept .brand { width:74px }
+  .concept .music { font-size:14px }
+  .concept #menu { font-size:16px; gap:8px }
+  .hello { display:none }
+  .scene { align-items:flex-end; padding:0 var(--edge) max(114px,14svh) }
+  .scene .landscape { height:72%; object-position:82% 56%; mask-image:linear-gradient(black 63%,transparent 100%) }
+  .scene-moon .landscape { object-position:87% center }
+  .scene-infurion .landscape { height:min(72%,119vw); object-position:90% center; top:6%; mask-image:linear-gradient(transparent,black 17%,black 75%,transparent) }
+  .scene::before { background:linear-gradient(#000a,transparent 22%,transparent 45%,#0008 62%,#030303 72%) }
+  .narrative h1 { font-size:clamp(64px,21vw,135px) }
+  .narrative h2 { font-size:clamp(44px,13.6vw,102px) }
+  .narrative .slate { margin-bottom:9px }
+  .narrative p,.scene-moon p { font-size:clamp(16px,4vw,22px); max-width:33ch; margin-top:12px }
+  .scene-links { margin-top:20px; gap:6px 14px }
+  .scene-links a { font-size:14px; gap:6px }
+  .scene:not(.scene-moon) .scene-links a:first-child { padding:0 15px }
+  .film-controls { bottom:3svh; font-size:10px }
+  .film-controls nav { gap:2px }
+  .film-controls nav button { min-width:36px; justify-content:center }
+  .film-controls nav span { display:none }
+  .collection { --card:min(55vw,32svh) }
+  .collection h1 { font-size:min(23vw,15svh) }
+  .collection .fan { margin:6svh 0 }
+  .chooser { gap:16px }
+  .open-print { font-size:clamp(16px,4.8vw,24px); gap:5px }
+  .swipe-hint { display:none }
+  .deck-foot { font-size:10px; bottom:2.6svh }
+  .deck-foot .slate { font-size:10px }
+}
+@media(max-width:360px),(max-height:700px) and (orientation:portrait) {
+  .scene { padding-bottom:82px }
+  .scene .landscape { height:68% }
+  .narrative p { font-size:15px }
+  .scene-links a { font-size:13px }
+  .scene-links { margin-top:10px; gap:4px 10px }
+  .scene:not(.scene-moon) .scene-links a:first-child { padding:0 12px }
+  .film-controls .advance { font-size:9px; letter-spacing:.08em }
+  .advance svg { width:15px }
+  .advance { white-space:nowrap }
+  .chooser { gap:10px }
+  .chooser .round { width:44px; height:44px }
+  .collection .fan { margin:4svh 0 }
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .concept header { height:55px }
+  .scene { align-items:center; min-height:340px; padding:50px var(--edge) }
+  .scene .landscape { height:100%; object-position:70% center; mask-image:none }
+  .scene::before { background:linear-gradient(to right,#0009,transparent) }
+  .narrative .slate,.deck-heading p,.deck-foot { display:none }
+  .narrative h1 { font-size:16svh }
+  .narrative h2 { font-size:13svh }
+  .narrative p { font-size:14px; max-width:46vw; margin-top:6px }
+  .scene-links { margin-top:5px; gap:14px }
+  .scene-links a { font-size:13px }
+  .film-controls { bottom:1svh }
+  .collection main { padding:46px 0 10px }
+  .collection .fan { margin:2svh 0 4svh }
+  .collection h1 { font-size:16svh }
+}

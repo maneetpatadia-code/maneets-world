@@ -1,7 +1,9 @@
+import { showcase } from './showcase.js'
+
 export const email = 'maneetpatadia@gmail.com'
 export const links = [
   ['instagram','Instagram','https://www.instagram.com/maneet.31/','@maneet.31'],
-  ['linkedin','LinkedIn','https://www.linkedin.com/in/maneet-patadia-161048283/','Maneet Patadia'],
+  ['linkedin','LinkedIn','https://www.linkedin.com/in/maneet-patadia-161048283/','Maneet.'],
   ['github','GitHub','https://github.com/maneetpatadia-code','maneetpatadia-code'],
   ['mail','Email','mailto:' + email,email]
 ]
@@ -11,16 +13,6 @@ const button = (href,label) => `<a class="cta" href="${href}" ${href.startsWith(
 const photo = (src,desc,full=src) => `<button class="photo" aria-label="Enlarge ${desc}" data-zoom="./images/${full}.webp"><img src="./images/${src}.webp" alt="${desc}">${icon('maximize-2')}</button>`
 const details = (heading,body) => `<details><summary>${heading}</summary><p>${body}</p></details>`
 const row = (href,name,sub,symbol) => `<a href="${href}" class="row" ${href.startsWith('https') ? 'target="_blank" rel="noopener"' : ''}>${icon(symbol)}<span>${name}<small>${sub}</small></span>${icon('arrow-up-right')}</a>`
-
-const world = `<svg class="world" viewBox="0 0 600 210" aria-hidden="true">
-  <defs><pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="3" cy="3" r="2.2" fill="#427498"/></pattern></defs>
-  <g fill="url(#dots)">
-    <path d="M14 44 62 19 91 28 119 16 170 29 144 44 166 59 135 72 119 94 104 97 126 113 89 97 66 71 55 49 22 61Z M130 116 146 103 201 131 178 166 160 174 155 200 144 191 141 158 125 142Z M167 10 239 6 195 44 176 35Z"/>
-    <path d="M259 72 279 47 309 23 327 40 403 15 529 30 498 43 487 68 457 74 448 107 421 94 393 121 377 84 351 108 344 84 316 72 294 76 288 65Z M252 84 280 76 310 85 326 111 346 110 321 139 300 182 281 173 282 139 270 124 245 121 237 103Z M346 145 340 166 334 160Z M433 115 458 129 491 132 487 140 452 136Z M464 156 501 139 524 174 509 186 487 171 465 179Z M546 176 554 170 543 193 532 193Z"/>
-  </g>
-  <path class="trail" d="M390 105 Q359 216 270 174 T171 136"/>
-  <circle cx="390" cy="105" r="5"/><circle cx="171" cy="136" r="5"/>
-  </svg>`
 
 const work = {
   museum: {
@@ -43,6 +35,29 @@ const work = {
   }
 }
 
+const memories = [
+  ['My profile · UID 996401270', photo('profile-1600','Level 73 Free Fire player profile')],
+  ['Clash Squad · Grandmaster', photo('grandmaster-1600','Grandmaster milestone in Clash Squad')],
+  ['Where it started', 'Early 2019', 'I saw my friends playing and joined them for a game.', 'gamepad-2'],
+  ['The grind', 'New season', 'The moment the ranks reset, my friends and I were back at it.', 'flame'],
+  ['Competition', 'Tournament days', 'I took part in official Garena Free Fire tournaments.', 'trophy'],
+  ['My squad', 'Guild leader', 'People I met in a match became the friends I play with every day.', 'users']
+]
+
+const gallery = `<section class="memories" aria-label="Gaming memories" aria-roledescription="carousel">
+  <div class="arena" tabindex="0" aria-label="Use the arrow keys to rotate the gallery">
+    <div class="drum">${memories.map(([label,content,story,symbol],i)=>`
+      <div class="memory" style="--index:${i}" data-label="${label}" ${i ? 'inert' : ''}>
+        ${story ? `<div class="story">${icon(symbol)}<strong>${content}</strong><span>${story}</span></div>` : content}
+      </div>`).join('')}</div>
+  </div>
+  <div class="gallery-bar">
+    <button class="round prev" aria-label="Previous memory">${icon('chevron-left')}</button>
+    <span aria-live="polite"></span>
+    <button class="round next" aria-label="Next memory">${icon('chevron-right')}</button>
+  </div>
+</section>`
+
 export const pages = {
   puzzle: { name:'Hidden puzzle', html:`
     ${title('star','Secret found','One for the maths fans.')}
@@ -50,43 +65,78 @@ export const pages = {
     ${details('Give me a hint','Think about the edges. How many small cubes fit along each edge, and what happens at the corners?')}
     ${details('Show the answer','36. Each edge has five cubes. Leave out the two corners, which have three painted faces, and you get three per edge. There are twelve edges, so 12 × 3 = 36.')}` },
   about: { name:'About me', html:`
-    <div class="bio"><img src="./images/maneet-1280.webp" alt="Maneet Patadia">
+    <div class="bio">${photo('maneet-1280','Portrait of Maneet')}
     <div>${title('user','About me','Hey, I’m Maneet.')}
-    <p class="lead">I’m a student, a builder and a gamer from Rajkot, India.</p>
-    <p>I love the moment a difficult maths problem finally clicks. That same curiosity keeps me starting projects, even when I have no idea how to build them yet.</p>
+    <p class="lead">I’m a student from Rajkot with a passion for web development. I love solving tricky maths problems, playing cricket and gaming online with friends.</p>
+    <p>My favourite part of a difficult maths problem is the moment it clicks. I get that same feeling when I figure out how to make an idea work on screen.</p>
     <p>I’m in Grade 11 studying Humanities with Finance. My ambition is to start my own import and export business. I’ve already taken my first step with a course in international trade.</p>
-    <p>Off the clock, you’ll usually find me playing Free Fire with the squad. I’ve been playing since early 2019.</p>
-    ${button('#projects','See what I’ve built')}</div></div>` },
+    <h3>Beyond the screen</h3>
+    <p>I’ve tried plenty of sports, but cricket is the one I’ll always make time for. It’s where I feel most at home and play my best. I can hold my own in badminton, volleyball and chess, too.</p>
+    <p>I’ve also got a soft spot for sneakers. I love finding a pair I can’t wait to wear.</p>
+    <p>Online, I’m SD Infurion. I’ve been playing Free Fire with friends since early 2019.</p>
+    ${button('#projects','Explore my projects')}</div></div>` },
   projects: { name:'Projects', html:`
-    ${title('folder','My desktop','Things I’ve built.')}
+    ${title('folder','Projects','Things I’ve built.')}
     <p class="lead">Two independent projects. Each started with something I didn’t know how to do.</p>
     <div class="cards">${Object.entries(work).map(([id,item])=>`
     <a class="project ${id}" href="#${id}">
     <div class="preview"><img src="./images/${item.slug}.webp" alt=""></div>
     <div class="caption"><small>${item.label}</small><h3>${item.name} ${icon('arrow-up-right')}</h3>${item.subtitle}</div></a>`).join('')}</div>` },
   education: { name:'Education', html:`
-    ${title('book-open','My school notebook','Education')}
+    ${title('book-open','Studies & training','Education')}
+    <div class="study-options">
+      <a class="study-option" href="#school">
+        <div class="school-cover"><img src="./images/tges-wordmark.webp" width="860" height="203" alt="The Galaxy Education System"></div>
+        <div class="caption">
+          <small>Grade 11 · ISC</small>
+          <h3>School ${icon('arrow-up-right')}</h3>
+          Humanities with Finance at TGES
+        </div>
+      </a>
+      <a class="study-option" href="#trade">
+        <img class="trade-cover" src="./images/voyage-960.webp" alt="">
+        <div class="caption">
+          <small>Completed course · Certificate</small>
+          <h3>Import &amp; Export ${icon('arrow-up-right')}</h3>
+          International trade and business management
+        </div>
+      </a>
+    </div>` },
+  school: { name:'School', parent:'education', html:`
+    <div class="education-heading">
+      <div>${title('book-open','Education','School')}</div>
+      <img class="school-symbol" src="./images/tges-symbol.webp" width="500" height="540" alt="">
+    </div>
     <div class="paper">
-    <small>Grade 11 &nbsp; / &nbsp; ISC &nbsp; / &nbsp; Rajkot</small>
-    <h3>The Galaxy Education System</h3>
+    <div class="school">
+      <h3><img src="./images/tges-wordmark.webp" width="860" height="203" alt="The Galaxy Education System (TGES)"></h3>
+      <small>Grade 11 &nbsp; / &nbsp; ISC &nbsp; / &nbsp; Rajkot</small>
+    </div>
     <p>I’ve been at TGES since the beginning of my school journey. I’m studying Humanities with Finance, a mix that lets me explore both the numbers behind a business and the people making decisions.</p>
     <h4>What I’m studying</h4>
     <ul class="subjects"><li>Applied Mathematics</li><li>Economics</li><li>Entrepreneurship</li><li>Psychology</li><li>English</li></ul></div>
-    ${row('#trade','Beyond the classroom','My import and export course','globe')}` },
+    ${row('#trade','Import &amp; Export','Course and certificate','globe')}` },
   trade: { name:'International trade', parent:'education', html:`
     ${title('globe','Rajkot · April 2026','Import, Export & Business Management')}
     <p class="lead">To understand what it takes to run my own trading business, I completed an in-person course with Skylighted Global Pvt. Ltd.</p>
-    <div class="route" aria-hidden="true">${world}${icon('ship')}</div>
+    <figure class="shipping">
+      <canvas aria-label="A globe showing illustrative shipping routes between ports across the world" role="img"></canvas>
+      <figcaption>${icon('ship')} Shipping routes</figcaption>
+      <button class="round" type="button" aria-label="Pause globe">${icon('pause')}${icon('play')}</button>
+    </figure>
     ${details('Products, markets and buyers','I learned how to select a product, research potential markets and find buyers using online business resources.')}
     ${details('Pricing and payments','I studied export costing, pricing, Incoterms, payment methods and foreign exchange.')}
     ${details('From paperwork to port','I covered export documentation, ports, trade bodies, export promotion schemes and how import and export firms operate.')}
     <h3>My certificate</h3>${photo('certificate-880','Import and export course certificate, April 2026','certificate-2400')}` },
   gaming: { name:'Gaming', html:`
     ${title('gamepad-2','Free Fire · Since early 2019','SD Infurion')}
-    <div class="stats"><b>Level 73</b><b>${icon('trophy')} Grandmaster</b><b>Guild leader</b></div>
+    <div class="stats">
+      <div>${icon('trophy')}<small>Highest rank</small><b>Grandmaster</b></div>
+      <div><small>Level</small><b>73</b></div>
+      <div><small>Role</small><b>Guild leader</b></div>
+    </div>
+    ${gallery}
     <p class="lead">I saw my friends playing Free Fire one day and thought I’d give it a try. Seven and a half years later, we’re still saying “one more match”.</p>
-    <div class="shots"><figure>${photo('profile-1600','Level 73 Free Fire player profile')}<figcaption>My profile · UID 996401270</figcaption></figure>
-    <figure>${photo('grandmaster-1600','Grandmaster milestone in Clash Squad')}<figcaption>Clash Squad · Grandmaster</figcaption></figure></div>
     <h3>The people behind the matches</h3>
     <p>I’ve played in official Garena tournaments, reached Grandmaster and become a guild leader. I play every mode, but the best part is having a regular squad to come back to every day.</p>
     <p>I remember grinding the minute a season started, sneaking matches during online classes and laughing with friends after someone rage-quit. Some of those friends were complete strangers until we started talking in a match.</p>
@@ -107,7 +157,7 @@ for (const [id,p] of Object.entries(work)) {
     <p class="lead">${p.lead}</p>
     ${button('https://'+p.slug+'.onrender.com/',p.action)}
     ${id==='parivahan'?'<small class="note">An independent prototype. It cannot process government applications.</small>':''}
-    <div class="feature">${photo(p.slug,p.name+' homepage')}</div>
+    ${showcase(id,p)}
     <div class="divider" aria-hidden="true">${icon(p.symbol)}</div>
     <h3>Why I built it</h3><p>${p.reason}</p>
     <h3>How I approached it</h3><p>${p.approach}</p>

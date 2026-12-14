@@ -1,57 +1,50 @@
-import { createIcons, Sun, Moon, Menu, X, VolumeX, Volume2, ArrowLeft, ArrowUpRight, MapPin, ArrowRight, 
-  Instagram, Github, Linkedin, Mail, Copy, Check, Maximize2, BookOpen, Folder, Gamepad2, User, Globe, Trophy, GraduationCap, Ship, FileBadge, Car, Landmark, Star } from 'lucide'
-import { pages, links, email } from './pages.js'
+import { createIcons, ChevronLeft, ChevronRight, ChevronsLeftRight, RotateCcw, Users, Flame, ArrowRight, Pause, Play,
+  X, VolumeX, Volume2, ArrowLeft, ArrowUpRight, Instagram, Github, Linkedin, Mail,
+  Copy, Check, Maximize2, BookOpen, Folder, Gamepad2, User, Globe, Trophy, Ship, Car, Landmark, Star } from 'lucide'
+import { pages, email } from './pages.js'
+import { setupMotion, setupRibbon } from './ribbon.js'
+import { setupMusic, audioContext } from './music.js'
+import { dustTitle, liquidPhoto, spatialCards, setupGallery } from './effects.js'
+import { initShowcase } from './showcase.js'
+import { setupSignature } from './signature.js'
 
-const icons = { Sun, Moon, Menu, X, VolumeX, Volume2, ArrowLeft, ArrowUpRight, MapPin, ArrowRight,
-  Instagram, Github, Linkedin, Mail, Copy, Check, Maximize2, BookOpen, Folder, Gamepad2, User, Globe, Trophy, GraduationCap, Ship, FileBadge, Car, Landmark, Star }
+const icons = { ChevronLeft, ChevronRight, ChevronsLeftRight, RotateCcw, Users, Flame, ArrowRight, Pause, Play,
+  X, VolumeX, Volume2, ArrowLeft, ArrowUpRight, Instagram, Github, Linkedin, Mail,
+  Copy, Check, Maximize2, BookOpen, Folder, Gamepad2, User, Globe, Trophy, Ship, Car, Landmark, Star }
 const $ = selector => document.querySelector(selector)
-const panel = $('#panel'), viewer = $('#viewer'), menu = $('#menu'), theme = $('#theme')
-const drawIcons = () => createIcons({icons, attrs:{'aria-hidden': 'true', 'stroke-width': 1.8}})
+const panel = $('#panel'), viewer = $('#viewer'), menu = $('#menu'), nav = $('#nav')
+const drawIcons = () => createIcons({icons, attrs:{'aria-hidden': 'true', 'stroke-width': 1.55}})
 
-$('.socials').innerHTML = links.map(([icon, name, url]) =>
-  `<a aria-label="${name}" title="${name}" href="${url}" target="_blank" rel="noopener"><i data-lucide="${icon}"></i></a>`).join('')
-
-// Coordinates refer to the square room illustration, independent of screen size.
-const spots = [
-  ['about', 'About me', 83.5, 23.5], ['education','Education',16,39],
-  ['projects','Projects',74.5,34], ['gaming','Gaming',81.4,67],
-  ['contact','Contact',50,75], ['trade','Import & export',19,15]
-]
-$('#spots').innerHTML = spots.map(([id,label,x,y],index) =>
-  `<a class="spot" href="#${id}" aria-label="${label}" style="left:${x}%;top:${y}%;--delay:${index * -.5}s"><span>${label}</span></a>`).join('')
-
-let night = true
-try { night = localStorage.getItem('room') !== 'day' } catch {}
-const scenes = {}
-function setLighting() {
-  const mode = night ? 'night' : 'day'
-  theme.setAttribute('aria-checked', night)
-  theme.title = night ? 'Switch to day' : 'Switch to night'
-  document.documentElement.dataset.mode = mode
-  if (!scenes[mode]) {
-    const img = new Image()
-    img.alt = ''
-    img.fetchPriority = 'high'
-    img.sizes = '(max-width: 830px) 94vw, 48vw'
-    img.srcset = `./images/${mode}-768.webp 768w, ./images/${mode}-1254.webp 1254w`
-    img.src = `./images/${mode}-1254.webp`
-    scenes[mode] = img
-    $('#layers').append(img)
-  }
-  const scene = scenes[mode]
-  scene.decode().catch(() => {}).then(() => {
-    if (document.documentElement.dataset.mode !== mode) return
-    // Fade the top illustration only, leaving the first layer opaque.
-    if ($('#layers').children.length === 2)
-      $('#layers').lastElementChild.style.opacity = Number(scene === $('#layers').lastElementChild)
-    $('.room').classList.add('ready')
-  })
+$('#close').before($('.music').cloneNode(true))
+const musicEnergy = setupMusic()
+const layout = new URLSearchParams(location.search).get('home')
+const preview = layout === 'b' || layout === 'c'
+if (preview) {
+  const { setupHome } = await import('./home-previews.js')
+  setupMotion($('#motion'))
+  setupHome(layout)
+} else {
+  setupRibbon($('.ribbon canvas'), $('#motion'), musicEnergy)
 }
-setLighting()
-theme.onclick = () => {
-  night = !night
-  setLighting()
-  try { localStorage.setItem('room', night ? 'night' : 'day') } catch {}
+const name = $('.name')
+name.replaceChildren(...Array.from(name.textContent, (letter, index) => {
+  const glyph = document.createElement('span')
+  glyph.textContent = letter
+  glyph.style.setProperty('--index', index)
+  return glyph
+}))
+
+// Each detail panel opens from the link that led to it, including touch taps.
+let origin
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"],[data-zoom]')
+  origin = link?.getBoundingClientRect()
+}, {capture:true})
+function setOrigin(dialog) {
+  const x = origin ? origin.left + origin.width / 2 - dialog.offsetLeft : dialog.clientWidth / 2
+  const y = origin ? origin.top + origin.height / 2 - dialog.offsetTop : dialog.clientHeight / 2
+  dialog.style.transformOrigin = x + 'px ' + y + 'px'
+  origin = null
 }
 
 const localTime = new Intl.DateTimeFormat('en-US',{ timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit' })
@@ -64,8 +57,8 @@ function chime() {
   if (!soundOn) return
   const tone = audio.createOscillator(), gain = audio.createGain()
   const now = audio.currentTime
-  tone.frequency.setValueAtTime(night ? 440 : 523, now)
-  tone.frequency.setValueAtTime(night ? 659 : 784, now + .075)
+  tone.frequency.setValueAtTime(440, now)
+  tone.frequency.setValueAtTime(659, now + .075)
   gain.gain.setValueAtTime(.045,now)
   gain.gain.exponentialRampToValueAtTime(.0001,now + .32)
   tone.connect(gain).connect(audio.destination)
@@ -73,7 +66,7 @@ function chime() {
   tone.stop(now + .33)
 }
 $('#sound').onclick = () => {
-  audio ??= new AudioContext()
+  audio ??= audioContext()
   audio.resume()
   soundOn = !soundOn
   $('#sound').setAttribute('aria-pressed',soundOn)
@@ -82,39 +75,59 @@ $('#sound').onclick = () => {
 }
 function setMenu(open) {
   menu.setAttribute('aria-expanded',open)
-  $('#nav').classList.toggle('open',open)
-  menu.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`
-  drawIcons()
+  nav.hidden = !open
 }
-menu.onclick = () => setMenu(!$('#nav').classList.contains('open'))
+menu.onclick = () => setMenu(nav.hidden)
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && $('#nav').classList.contains('open')) {
+  if (event.key === 'Escape' && !nav.hidden) {
     setMenu(false)
     menu.focus()
   }
 })
+document.addEventListener('focusin', event => {
+  if (!nav.hidden && !event.target.closest('header')) setMenu(false)
+})
 document.addEventListener('click', event => {
-  if (event.target.closest('button,a,summary')) chime()
-  if (!event.composedPath().includes(menu) && $('#nav').classList.contains('open')) setMenu(false)
+  if (!event.target.closest('#signature') && event.target.closest('button:not(.music),a,summary')) chime()
+  if (!nav.hidden && !event.composedPath().includes(menu) && (!event.composedPath().includes(nav) || event.target.closest('a'))) {
+    if (nav.contains(event.target)) menu.focus({preventScroll:true})
+    setMenu(false)
+  }
 })
 
+let releasePage
 function renderPage() {
+  releasePage?.()
+  releasePage = null
   const id = location.hash.slice(1)
   if (viewer.open) viewer.close()
   const page = Object.hasOwn(pages,id) ? pages[id] : null
-  document.title = page ? `${page.name} · Maneet’s World` : 'Maneet’s World — Maneet Patadia'
+  document.title = page ? `${page.name} · Maneet.` : 'Maneet.'
   if (!page) {
     panel.close()
     return
   }
   panel.dataset.section = id
   $('#back').href = '#' + (page.parent || 'home')
-  $('#back span').textContent = page.parent ? 'Back to ' + pages[page.parent].name : 'Back to room'
+  $('#back span').textContent = page.parent ? 'Back to ' + pages[page.parent].name : 'Back to home'
   $('article').innerHTML = page.html
   drawIcons()
-  if (!panel.open) panel.showModal()
+  if (!panel.open) {
+    panel.showModal()
+    setOrigin(panel)
+  } else origin = null
   panel.scrollTop = 0
   $('#back').focus({preventScroll:true})
+  if (id === 'about') liquidPhoto($('.bio .photo'))
+  if (id === 'projects') spatialCards(document.querySelectorAll('.project'))
+  if ($('.showcase')) initShowcase($('.showcase'))
+  if (id === 'gaming') releasePage = setupGallery($('.memories'))
+  if (id === 'trade') {
+    const figure = $('.shipping')
+    import('./trade-globe.js').then(({setupGlobe})=>{
+      if (figure.isConnected) releasePage = setupGlobe(figure)
+    })
+  }
 }
 function home() { location.hash = 'home' }
 $('#close').onclick = home
@@ -124,9 +137,13 @@ panel.onclick = async event => {
   const trigger = event.target.closest('[data-zoom]')
   if (trigger) {
     $('#zoom').setAttribute('aria-pressed','false')
-    $('#viewer img').src = trigger.dataset.zoom
-    $('#viewer img').alt = trigger.querySelector('img').alt
+    const target = $('#viewer img')
+    target.src = trigger.dataset.zoom
+    target.alt = (trigger.querySelector('img') || trigger.closest('.stage').querySelector('.finished')).alt
+    await target.decode().catch(() => {})
+    if (!trigger.isConnected || !panel.open || viewer.open) return
     viewer.showModal()
+    setOrigin(viewer)
   }
   const copy = event.target.closest('#copy')
   if (copy) {
@@ -164,3 +181,4 @@ $('#zoom').onclick = event => {
 window.addEventListener('hashchange',renderPage)
 drawIcons()
 renderPage()
+setupSignature(preview ? null : () => dustTitle($('h1')))

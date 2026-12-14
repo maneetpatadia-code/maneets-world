@@ -1,0 +1,111 @@
+/* Keep the original image underneath the moving colour mask. */
+.bio .photo canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.bio .photo:hover img { transform:none }
+.bio .photo svg { z-index:1 }
+.bio .photo:focus-visible img { filter:none }
+.project { position:relative; transition:transform .24s ease-out,border-color .3s,background .3s }
+.project::after {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at var(--light-x,50%) var(--light-y,0%), #ffdca226, transparent 55%);
+  transition:opacity .3s
+}
+.project:hover::after { opacity:1 }
+
+/* The blueprint and the final site share an 8:5 coordinate system. */
+.showcase { margin-top:26px; --split:48% }
+.stage { position:relative; isolation:isolate; overflow:hidden; border-radius:14px; border:1px solid var(--line); aspect-ratio:8/5; background:#121415 }
+.stage .finished,.drawing,.stage .plan,.assembly,.part,.stage input {
+  position:absolute; inset:0; width:100%; height:100%; margin:0
+}
+.drawing { color:#eac58c; clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+.drawing path { vector-effect:non-scaling-stroke; stroke-width:1px }
+.stage input { opacity:0; cursor:ew-resize; touch-action:pan-y }
+.stage:focus-within { outline:2px solid var(--accent); outline-offset:3px }
+.stage .line { position:absolute; left:var(--split); inset-block:0; width:2px; background:var(--ink); box-shadow:0 0 13px #ffd08b; pointer-events:none }
+.line svg { color:#181510; background:var(--ink); width:36px; height:36px; border-radius:50%; padding:7px; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) }
+.showcase:not(.scrubbing) .drawing { animation:plan .98s .1s cubic-bezier(.22,.77,.24,1) backwards }
+.showcase:not(.scrubbing) .line { animation:handle .98s .1s cubic-bezier(.22,.77,.24,1) backwards }
+@keyframes plan { from {clip-path:inset(0 0 0 0)} }
+@keyframes handle { from {left:100%} }
+.expand { position:absolute; right:9px; bottom:9px; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#080808c9; border:1px solid #ffffff45 }
+.expand svg,.replay svg { width:17px }
+.stage-actions,.replay { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:14px }
+.stage-actions { justify-content:space-between; padding:8px 0; min-height:44px }
+.replay { color:var(--accent); min-height:36px }
+.assembly {
+  background-color:#171b1f;
+  background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);
+  background-size:5% 8%;
+  animation:complete 3s both
+}
+@keyframes complete { 0%,92%{opacity:1} 100%{opacity:0;visibility:hidden} }
+.part { animation:assemble .58s cubic-bezier(.2,.75,.2,1) backwards }
+.road { clip-path:polygon(0 14%,100% 14%,100% 100%,0 100%,0 88%,42% 88%,42% 76%,0 76%,0 75%,48% 75%,48% 34%,0 34%); animation-delay:.28s }
+.bar { clip-path:inset(0 0 86%); animation-delay:.6s }
+.copy { clip-path:inset(34% 52% 25% 0); animation-delay:1.2s }
+.actions { clip-path:inset(76% 58% 12% 0); animation-delay:1.92s }
+@keyframes assemble { from{opacity:0;transform:translateY(5%) scale(.97)} }
+.builder { position:absolute; display:flex; color:#f6d198; animation:build .98s ease both }
+.builder svg { width:clamp(10px,3vw,20px); height:auto; align-self:start }
+.builder b { background:currentColor; margin-top:12px; padding:4px 9px; border-radius:2px 10px 10px; font-size:clamp(10px,1.65vw,14px); box-shadow:0 2px 6px #0006 }
+.builder b span { color:#141414 }
+.builder-0 { left:59%; top:12%; animation-delay:.26s }
+.builder-1 { left:42%; top:49%; color:#d5defb; animation-delay:.94s }
+.builder-2 { left:34%; top:74%; color:#bbebbe; animation-delay:1.65s }
+@keyframes build {
+  0%{transform:translate(-90%,110%);opacity:0}
+  27%{opacity:1}
+  63%{transform:translate(0,0) scale(.91)}
+  75%{transform:none;opacity:1}
+  100%{transform:translate(12%,0);opacity:0}
+}
+.still :is(.assembly,.replay) { display:none }
+
+/* Gaming: the six panels fold into a hexagonal drum around the Y axis. */
+.memories { margin:22px 0; --radius:400px }
+.arena { perspective:1200px; overflow:hidden; padding-block:4px; touch-action:pan-y pinch-zoom; cursor:grab; user-select:none }
+.drum { position:relative; width:76%; aspect-ratio:1600/719; margin:auto; transform-style:preserve-3d;
+  transform:translateZ(calc(-1 * var(--radius))) rotateY(var(--angle,0deg));
+  transition:transform .64s cubic-bezier(.2,.76,.18,1.04) }
+.drum.dragging { transition:none; cursor:grabbing }
+.memory { position:absolute; inset:0; transform:rotateY(calc(var(--index)*60deg)) translateZ(var(--radius));
+  backface-visibility:hidden; transition:opacity .35s; background:#161414; border-radius:14px; overflow:hidden }
+.memory[inert] { opacity:.4 }
+.memory img { -webkit-user-drag:none; pointer-events:none }
+.memory button { height:100% }
+.memory .photo:hover img { transform:none }
+.gallery-bar { display:flex; align-items:center; justify-content:space-between; gap:5px; margin-top:10px; color:var(--accent); font-size:14px; text-align:center; font-variant-numeric:tabular-nums }
+.gallery-bar .round { flex:none; touch-action:manipulation }
+.story { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; position:relative; text-align:center; isolation:isolate; overflow:hidden;
+  padding:4%; border-radius:inherit; border:1px solid #dfc18c55;
+  background:radial-gradient(ellipse at top,#804f35,transparent 75%), #16130f }
+.memory:nth-child(even) .story { background:radial-gradient(ellipse at bottom,#772936,transparent 90%),#1f1115 }
+.story::before { content:''; position:absolute; inset:-20%; z-index:-1; background:repeating-radial-gradient(ellipse at 50% 105%,transparent 0 12px,#fff1 13px,transparent 14px) }
+.story svg { width:15%;height:22%;color:#ffd893;margin-bottom:2% }
+.story strong { font-size:clamp(19px,4.8vw,37px); letter-spacing:-.04em; line-height:1.12 }
+.story span { max-width:32ch; font-size:clamp(12px,2.8vw,17px); line-height:1.35; margin-top:2%; text-wrap:balance }
+.stats { display:grid; grid-template-columns:1.2fr 1fr; gap:8px }
+.stats div { border:1px solid #ffdcbb26; background:linear-gradient(135deg,#ffffff0c,#ffffff02); padding:14px 18px; border-radius:15px; display:flex; gap:14px; align-items:center; justify-content:space-between }
+.stats div:first-child { grid-row:span 2; flex-direction:column; justify-content:center; gap:4px;
+  background:radial-gradient(ellipse at top,#ffaf552b,transparent 80%),linear-gradient(160deg,#392820,#141211); color:#f3ce8a }
+.stats small { text-transform:uppercase; font-size:11px; letter-spacing:.1em; color:#e3baac }
+.stats b { font-size:20px; font-weight:550; letter-spacing:-.035em }
+.stats div:first-child b { font-size:clamp(20px,4vw,32px) }
+.stats div:first-child svg { width:34px; height:34px; margin-bottom:6px; animation:rank .7s ease-out .25s }
+@media(max-width:680px){
+  .stats { grid-template-columns:1.25fr 1fr }
+  .stats div { padding:9px 5px; flex-direction:column; line-height:1.2; gap:4px }
+  .stats b { font-size:16px }
+  .stats small { font-size:9px }
+  .stats div:first-child b { font-size:clamp(16px,4.6vw,24px) }
+  .gallery-bar { font-size:12px }
+  .drum { width:84%; aspect-ratio:1.72 }
+  .memory .photo img { object-fit:contain; height:100% }
+  .memory .photo svg {width:26px;height:26px;right:4px;bottom:4px}
+  .line svg { width:28px;height:28px;padding:5px }
+  .stage-actions,.replay { font-size:12px }
+}
+@media(max-width:365px){
+  .story svg { display:none }
+  .stats div:first-child b { font-size:15px }
+}
